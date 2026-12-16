@@ -42,3 +42,12 @@ joins, CTEs and subqueries, and window functions (PostgreSQL).
 `GROUP BY` aggregation · `UNION ALL` · multi-table joins · CTEs · correlated
 subqueries · `CASE` expressions · window functions (`PARTITION BY`, running
 totals, moving averages with frame clauses)
+
+## Running the queries
+
+Recreate the database locally (PostgreSQL):
+
+    createdb parch_and_posey
+    psql -d parch_and_posey -f data/parch_and_posey.sql
+
+Then run the statements in `queries/analysis.sql`.
