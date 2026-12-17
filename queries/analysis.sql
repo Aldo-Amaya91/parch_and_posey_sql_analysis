@@ -330,7 +330,7 @@ LIMIT 20;
 -- -----------------------------------------------------------------------------
 -- Q15. Create a seven-day moving average of orders.
 --
--- A. Seven-day moving average across 1,062 days with recorded orders, between
+-- A. Seven-day moving average across 1,060 days with recorded orders, between
 --    December 2013 and January 2017, in ascending date order.
 --
 --    The frame covers the current daily row plus the six preceding rows. The
