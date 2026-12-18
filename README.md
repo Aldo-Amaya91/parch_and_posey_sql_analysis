@@ -22,14 +22,14 @@ joins, CTEs and subqueries, and window functions (PostgreSQL).
 
 Company total: $23,141,511.83 across 6,912 orders, averaging $3,348.02 per order.
 
-The two rankings are almost inverted — the regions with the highest total sales
-post the lowest average order value.
+The two regions with the highest total sales are also the two with the lowest
+average order value.
 
 ## Key findings
 
-- **Northeast leads total sales but posts the lowest average order value.** The
-  region wins on order volume, not order size: 2,357 orders against West's
-  1,634, but each worth about $340 less.
+- **Northeast leads total sales but posts the second-lowest average order
+  value.** The region wins on order volume, not order size: 2,357 orders
+  against West's 1,634, but each worth about $340 less.
 - **Standard paper generates the highest revenue ($9,672,346.54) at the lowest
   unit price ($4.99).** Poster commands the highest unit price ($8.12) with the
   lowest revenue — standard dominates by volume, not by value. The database
@@ -45,22 +45,27 @@ post the lowest average order value.
 
 ## Recommendation
 
-Investigate why Northeast generates the highest sales volume at the lowest
-average order value. The gap against West is roughly $340 per order across
-2,357 orders: closing it entirely would add around $800,000 in revenue at the
-same order count.
+Investigate why Northeast generates the highest sales volume with a
+below-average order value.
 
-Three directions worth testing before acting — whether the gap reflects a
-different customer mix, whether discounting varies by region, and whether order
-composition shifts toward standard paper in Northeast. The database holds no
-cost data, so none of this can be framed as a margin question until cost figures
-are available.
+Order size explains most of the gap: at West's average of 568 units per order,
+Northeast's revenue per order would rise to about $3,573, closing roughly 84% of
+the $340 difference. The remainder comes from paper mix, with Northeast skewing
+slightly more toward standard — the cheapest type — at 41.7% of regional revenue
+against West's 39.0%. Pricing is not a factor: every order uses the same unit
+price for each paper type ($4.99 standard, $7.49 gloss, $8.12 poster).
+
+The open question is therefore commercial rather than mechanical — whether
+Northeast's smaller orders reflect a different customer mix, a different sales
+approach, or market conditions. The database holds no cost data, so none of this
+can be framed as a margin question until cost figures are available.
 
 ## Repository structure
 
 | Path | Contents |
 |---|---|
 | `queries/analysis.sql` | All 15 queries, annotated with questions and answers |
+| `queries/northeast_order_value.sql` | Supporting query for the recommendation |
 | `docs/` | Full write-up, data dictionary and ERD (Word and PDF) |
 | `images/` | ERD diagram |
 | `data/` | Source dataset |
