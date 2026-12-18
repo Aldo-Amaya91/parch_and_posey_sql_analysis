@@ -83,7 +83,8 @@ Recreate the database locally (PostgreSQL):
     createdb parch_and_posey
     psql -d parch_and_posey -f data/parch_and_posey.sql
 
-Then run the statements in `queries/analysis.sql`.
+Then run the statements in `queries/analysis.sql`. The supporting analysis behind
+the recommendation is in `queries/northeast_order_value.sql`.
 
 ## Author
 
